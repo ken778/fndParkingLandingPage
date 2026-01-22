@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react'
-import { 
-  FiMapPin, 
-  FiNavigation, 
-  FiCheckCircle, 
+import {
+  FiMapPin,
+  FiNavigation,
+  FiCheckCircle,
   FiAlertCircle,
   FiStar,
   FiChevronLeft,
@@ -11,6 +11,7 @@ import {
   FiX
 } from 'react-icons/fi'
 import './App.css'
+import { FiFacebook, FiTwitter, FiInstagram, FiLinkedin, FiYoutube } from 'react-icons/fi';
 
 function App() {
   const [currentSlide, setCurrentSlide] = useState(0)
@@ -42,39 +43,50 @@ function App() {
   }, [])
 
   const screenshots = [
-    { id: 1, title: 'Map View', description: 'See available parking spots in real-time',image:'../images/IMG_9241.PNG' },
-    { id: 2, title: 'Navigation', description: 'Get turn-by-turn directions to your spot', image:'../images/IMG_9245.PNG'  },
-    { id: 3, title: 'Report Spot', description: 'Help the community by reporting new spots', image:'../images/IMG_9242.PNG' },
-    { id: 4, title: 'Confirm Arrival', description: 'Verify your parking spot availability',image:'../images/IMG_9243.PNG'  },
-    { id: 5, title: 'profile', description: 'Track your parking history and favorites',image:'../images/IMG_9244.PNG'  },
-    { id: 5, title: 'About', description: 'Track your parking history and favorites',image:'../images/IMG_9244.PNG'  },
-    { id: 5, title: 'About', description: 'Track your parking history and favorites',image:'../images/IMG_9244.PNG'  }
+    // { id: 1, title: 'Map View', description: 'See available parking spots in real-time',image:'../images/IMG_9241.PNG' },
+    // { id: 2, title: 'Navigation', description: 'Get turn-by-turn directions to your spot', image:'../images/IMG_9245.PNG'  },
+    // { id: 3, title: 'Report Spot', description: 'Help the community by reporting new spots', image:'../images/IMG_9242.PNG' },
+    // { id: 4, title: 'Confirm Arrival', description: 'Verify your parking spot availability',image:'../images/IMG_9243.PNG'  },
+    // { id: 5, title: 'profile', description: 'Track your parking history and favorites',image:'../images/IMG_9244.PNG'  },
+    // { id: 5, title: 'About', description: 'Track your parking history and favorites',image:'../images/IMG_9244.PNG'  },
+    // { id: 5, title: 'About', description: 'Track your parking history and favorites',image:'../images/IMG_9244.PNG'  }
+
+    { id: 1, title: 'SignUp', description: 'Sign up to use the application', image: '../images/signup.png' },
+    { id: 2, title: 'Sign In', description: 'Sign into the application', image: '../images/login.png' },
+    { id: 3, title: 'Map Viewt', description: 'See available parking spots in real-time', image: '../images/MAP.png' },
+    { id: 4, title: 'Report Spot', description: 'Help the community by reporting new spots', image: '../images/reportLocation.png' },
+    { id: 4, title: 'Confirm Arrival', description: 'Verify your parking spot availability', image: '../images/IMG_9243.PNG' },
+    { id: 5, title: 'Confirm', description: 'Confirm if the spot is still there or not, to help others', image: '../images/IMG_9244.PNG' },
+    { id: 6, title: 'profile', description: 'Track number of parkings you have reported and number of times you have been flagged', image: '../images/profile.png' },
+    { id: 7, title: 'Settings', description: 'Adjust Parking radius  ', image: '../images/settings.png' },
+    { id: 8, title: 'About', description: 'About the Application', image: '../images/About.png' },
+    { id: 8, title: 'Help & support', description: 'See how to contact us, should you need help', image: '../images/Help.png' }
   ]
 
   const testimonials = [
     {
-      name: 'Sarah Johnson',
+      name: 'Karabo maika',
       role: 'Daily Commuter',
       image: '👩',
       rating: 5,
       text: 'fndParking has saved me so much time! I used to circle blocks for 20 minutes, now I find a spot in under 2 minutes.'
     },
     {
-      name: 'Michael Chen',
+      name: 'Emanuel Seyaka',
       role: 'Delivery Driver',
       image: '👨',
       rating: 5,
       text: 'As a delivery driver, every minute counts. This app is a game-changer for finding quick parking spots.'
     },
     {
-      name: 'Emily Rodriguez',
+      name: 'David Konape',
       role: 'City Visitor',
       image: '👩',
       rating: 5,
       text: 'Visiting a new city was stressful until I found fndParking. The community is so helpful and the spots are accurate!'
     },
     {
-      name: 'David Park',
+      name: 'Tshepo Mike',
       role: 'Urban Driver',
       image: '👨',
       rating: 5,
@@ -97,16 +109,16 @@ function App() {
     },
     {
       question: 'Can I use it in my city?',
-      answer: 'fndParking is available in 50+ cities and growing! Check the app store to see if your city is covered. If not, you can request it, and we\'ll prioritize cities with high demand.'
+      answer: 'fndParking is available in any city and growing!.'
     },
-    {
-      question: 'Does it work offline?',
-      answer: 'Yes! fndParking includes offline map access, so you can view previously loaded parking spots even without an internet connection. Real-time updates require connectivity.'
-    },
-    {
-      question: 'Can I save favorite parking spots?',
-      answer: 'Absolutely! You can save your favorite parking spots for quick access. Set reminders for parking time limits and get notified when spots become available near your favorites.'
-    }
+    // {
+    //   question: 'Does it work offline?',
+    //   answer: 'Yes! fndParking includes offline map access, so you can view previously loaded parking spots even without an internet connection. Real-time updates require connectivity.'
+    // },
+    // {
+    //   question: 'Can I save favorite parking spots?',
+    //   answer: 'Absolutely! You can save your favorite parking spots for quick access. Set reminders for parking time limits and get notified when spots become available near your favorites.'
+    // }
   ]
 
   const nextSlide = () => {
@@ -122,11 +134,22 @@ function App() {
       {/* Navigation */}
       <nav className="navbar">
         <div className="nav-container">
+          {/* Logo on the far left */}
           <div className="logo">
-            <FiMapPin className="logo-icon" />
+            <img
+              src="../images/logo.png"
+              alt="fndParking Logo"
+              className="logo-image"
+              width="50"
+              height="50"
+              borderRadius="200"
+              aria-hidden="true"
+            />
             <span className="logo-text">fndParking</span>
           </div>
-          <button 
+
+          {/* Mobile menu toggle button */}
+          <button
             className="menu-toggle"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Toggle menu"
@@ -134,15 +157,17 @@ function App() {
           >
             {isMenuOpen ? <FiX /> : <FiMenu />}
           </button>
+
+          {/* Navigation links on the far right */}
           <ul className={`nav-links ${isMenuOpen ? 'active' : ''}`}>
             <li><a href="#features" onClick={() => setIsMenuOpen(false)}>Features</a></li>
             <li><a href="#how-it-works" onClick={() => setIsMenuOpen(false)}>How It Works</a></li>
             <li><a href="#testimonials" onClick={() => setIsMenuOpen(false)}>Testimonials</a></li>
             <li><a href="#faq" onClick={() => setIsMenuOpen(false)}>FAQ</a></li>
             <li>
-              <button className="btn-primary nav-cta" onClick={() => setIsMenuOpen(false)}>
-                Download Free
-              </button>
+              {/* <button className="btn-primary nav-cta" onClick={() => setIsMenuOpen(false)}>
+          Download Free
+        </button> */}
             </li>
           </ul>
         </div>
@@ -154,16 +179,34 @@ function App() {
           <div className={`hero-content ${isVisible.hero ? 'fade-in' : ''}`}>
             <div className="hero-text">
               <div className="logo-large">
-                <FiMapPin className="logo-icon-large" />
                 <h1 className="app-name">fndParking</h1>
               </div>
               <p className="tagline">Find Parking in Seconds, Not Minutes</p>
+              <p className="subheadline"> A community-driven parking solution that connects drivers with available
+                parking spots in real-time. Making parking stress-free through innovation
+                and community collaboration.</p>
               <p className="subheadline">Real-time parking availability powered by community</p>
               <div className="hero-buttons">
                 <button className="btn-app-store" aria-label="Download on App Store">
+                  <img
+                    src="../images/logo_apple-removebg-preview (1).png"
+                    alt=""
+                    className="google-play-icon"
+                    width="30"
+                    height="30"
+                    aria-hidden="true"
+                  />
                   <span className="btn-text">Download on App Store</span>
                 </button>
                 <button className="btn-google-play" aria-label="Get it on Google Play">
+                  <img
+                    src="../images/google-play-store-logo-removebg-preview.png"
+                    alt=""
+                    className="google-play-icon"
+                    width="30"
+                    height="30"
+                    aria-hidden="true"
+                  />
                   <span className="btn-text">Get it on Google Play</span>
                 </button>
               </div>
@@ -171,8 +214,8 @@ function App() {
             <div className="hero-image">
               <div className="phone-mockup">
                 <div className="phone-screen">
-                  <img 
-                    src="../images/IMG_9253.PNG" 
+                  <img
+                    src="../images/IMG_9253.PNG"
                     alt="fndParking app showing available parking spots on map"
                     className="phone-app-image"
                   />
@@ -294,13 +337,7 @@ function App() {
               <h3 className="feature-title">Fraud Reporting System</h3>
               <p className="feature-description">Report inaccurate or fraudulent spots. Our system automatically removes spots with multiple reports to maintain accuracy.</p>
             </div>
-            <div className={`feature-card ${isVisible.features ? 'fade-in' : ''}`}>
-              <div className="feature-icon">
-                <FiMapPin />
-              </div>
-              <h3 className="feature-title">Parking History</h3>
-              <p className="feature-description">Track your parking history, save favorite spots, and get reminders for time-limited parking areas.</p>
-            </div>
+
           </div>
         </div>
       </section>
@@ -311,41 +348,41 @@ function App() {
           <h2 className="section-title center">See fndParking in Action</h2>
           <p className="section-subtitle center">Beautiful, intuitive interface designed for speed</p>
           <div className="carousel-container">
-            <button 
-              className="carousel-btn prev" 
+            <button
+              className="carousel-btn prev"
               onClick={prevSlide}
               aria-label="Previous screenshot"
             >
               <FiChevronLeft />
             </button>
             <div className="carousel">
-              <div 
+              <div
                 className="carousel-track"
                 style={{ transform: `translateX(-${currentSlide * 100}%)` }}
               >
                 {screenshots.map((screenshot) => (
                   <div key={screenshot.id} className="carousel-slide">
                     <div className="screenshot-mockup">
-                          <div className="phone-screen">
-                  <img 
-                    src={screenshot.image}
-                    alt="fndParking app showing available parking spots on map"
-                    className="phone-app-image"
-                  />
-                </div>
+                      <div className="phone-screen">
+                        <img
+                          src={screenshot.image}
+                          alt="fndParking app showing available parking spots on map"
+                          className="phone-app-image"
+                        />
+                      </div>
                       <div className="screenshot-info">
                         <h3>{screenshot.title}</h3>
                         <p>{screenshot.description}</p>
                       </div>
                     </div>
 
-                 
+
                   </div>
                 ))}
               </div>
             </div>
-            <button 
-              className="carousel-btn next" 
+            <button
+              className="carousel-btn next"
               onClick={nextSlide}
               aria-label="Next screenshot"
             >
@@ -397,7 +434,7 @@ function App() {
         <div className="section">
           <div className="stats-container">
             <div className={`stat-item ${isVisible.stats ? 'count-up' : ''}`}>
-              <div className="stat-value">10,000+</div>
+              <div className="stat-value">2,000+</div>
               <div className="stat-label">Parking Spots Verified</div>
             </div>
             <div className={`stat-item ${isVisible.stats ? 'count-up' : ''}`}>
@@ -409,7 +446,7 @@ function App() {
               <div className="stat-label">User Satisfaction</div>
             </div>
             <div className={`stat-item ${isVisible.stats ? 'count-up' : ''}`}>
-              <div className="stat-value">50+</div>
+              <div className="stat-value">10</div>
               <div className="stat-label">Cities Covered</div>
             </div>
           </div>
@@ -436,18 +473,30 @@ function App() {
             <p className="cta-subtitle">Join thousands of drivers saving time and reducing stress</p>
             <div className="cta-buttons">
               <button className="btn-app-store large" aria-label="Download on App Store">
+                <img
+                  src="../images/logo_apple-removebg-preview (1).png"
+                  alt=""
+                  className="google-play-icon"
+                  width="30"
+                  height="30"
+                  aria-hidden="true"
+                />
                 <span className="btn-text">Download on App Store</span>
               </button>
               <button className="btn-google-play large" aria-label="Get it on Google Play">
+                <img
+                  src="../images/google-play-store-logo-removebg-preview.png"
+                  alt=""
+                  className="google-play-icon"
+                  width="30"
+                  height="30"
+                  aria-hidden="true"
+                />
                 <span className="btn-text">Get it on Google Play</span>
               </button>
             </div>
-            <div className="qr-code-placeholder">
-              <div className="qr-code">
-                <p>Scan to download</p>
-                <div className="qr-grid"></div>
-              </div>
-            </div>
+
+
           </div>
         </div>
       </section>
@@ -462,45 +511,60 @@ function App() {
                 <span className="logo-text">fndParking</span>
               </div>
               <p className="footer-tagline">We make parking painless for everyone</p>
-            </div>
-            <div className="footer-section">
-              <h4 className="footer-title">Company</h4>
-              <ul className="footer-links">
-                <li><a href="#about">About Us</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="#careers">Careers</a></li>
-                <li><a href="#blog">Blog</a></li>
-              </ul>
-            </div>
-            <div className="footer-section">
-              <h4 className="footer-title">Legal</h4>
-              <ul className="footer-links">
-                <li><a href="#privacy">Privacy Policy</a></li>
-                <li><a href="#terms">Terms of Service</a></li>
-                <li><a href="#cookies">Cookie Policy</a></li>
-              </ul>
-            </div>
-            <div className="footer-section">
-              <h4 className="footer-title">Stay Updated</h4>
-              <div className="newsletter">
-                <input 
-                  type="email" 
-                  placeholder="Enter your email" 
-                  className="newsletter-input"
-                  aria-label="Email address for newsletter"
-                />
-                <button className="btn-primary newsletter-btn">Subscribe</button>
-              </div>
+
+              {/* Social Media Icons */}
               <div className="social-links">
-                <a href="#" aria-label="Facebook" className="social-link">📘</a>
-                <a href="#" aria-label="Twitter" className="social-link">🐦</a>
-                <a href="#" aria-label="Instagram" className="social-link">📷</a>
-                <a href="#" aria-label="LinkedIn" className="social-link">💼</a>
+                <a
+                  href="https://facebook.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow us on Facebook"
+                  className="social-link"
+                >
+                  <FiFacebook className="social-icon" />
+                </a>
+                <a
+                  href="https://twitter.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow us on Twitter"
+                  className="social-link"
+                >
+                  <FiTwitter className="social-icon" />
+                </a>
+                <a
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow us on Instagram"
+                  className="social-link"
+                >
+                  <FiInstagram className="social-icon" />
+                </a>
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow us on LinkedIn"
+                  className="social-link"
+                >
+                  <FiLinkedin className="social-icon" />
+                </a>
+                <a
+                  href="https://youtube.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Subscribe to our YouTube channel"
+                  className="social-link"
+                >
+                  <FiYoutube className="social-icon" />
+                </a>
               </div>
             </div>
           </div>
+
           <div className="footer-bottom">
-            <p>&copy; 2024 fndParking. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} fndParking. All rights reserved.</p>
           </div>
         </div>
       </footer>
@@ -513,8 +577,8 @@ function FAQItem({ question, answer }) {
 
   return (
     <div className="faq-item">
-      <button 
-        className="faq-question" 
+      <button
+        className="faq-question"
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
         aria-controls={`faq-answer-${question}`}
@@ -522,7 +586,7 @@ function FAQItem({ question, answer }) {
         <span>{question}</span>
         <span className={`faq-icon ${isOpen ? 'open' : ''}`}>+</span>
       </button>
-      <div 
+      <div
         id={`faq-answer-${question}`}
         className={`faq-answer ${isOpen ? 'open' : ''}`}
         aria-hidden={!isOpen}
