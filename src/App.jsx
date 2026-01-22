@@ -42,11 +42,13 @@ function App() {
   }, [])
 
   const screenshots = [
-    { id: 1, title: 'Map View', description: 'See available parking spots in real-time' },
-    { id: 2, title: 'Navigation', description: 'Get turn-by-turn directions to your spot' },
-    { id: 3, title: 'Report Spot', description: 'Help the community by reporting new spots' },
-    { id: 4, title: 'Confirm Arrival', description: 'Verify your parking spot availability' },
-    { id: 5, title: 'Dashboard', description: 'Track your parking history and favorites' }
+    { id: 1, title: 'Map View', description: 'See available parking spots in real-time',image:'../images/IMG_9241.PNG' },
+    { id: 2, title: 'Navigation', description: 'Get turn-by-turn directions to your spot', image:'../images/IMG_9245.PNG'  },
+    { id: 3, title: 'Report Spot', description: 'Help the community by reporting new spots', image:'../images/IMG_9242.PNG' },
+    { id: 4, title: 'Confirm Arrival', description: 'Verify your parking spot availability',image:'../images/IMG_9243.PNG'  },
+    { id: 5, title: 'profile', description: 'Track your parking history and favorites',image:'../images/IMG_9244.PNG'  },
+    { id: 5, title: 'About', description: 'Track your parking history and favorites',image:'../images/IMG_9244.PNG'  },
+    { id: 5, title: 'About', description: 'Track your parking history and favorites',image:'../images/IMG_9244.PNG'  }
   ]
 
   const testimonials = [
@@ -324,17 +326,20 @@ function App() {
                 {screenshots.map((screenshot) => (
                   <div key={screenshot.id} className="carousel-slide">
                     <div className="screenshot-mockup">
-                      <div className="screenshot-content">
-                        <div className="screenshot-placeholder">
-                          <FiMapPin className="placeholder-icon" />
-                          <p>{screenshot.title}</p>
-                        </div>
-                      </div>
+                          <div className="phone-screen">
+                  <img 
+                    src={screenshot.image}
+                    alt="fndParking app showing available parking spots on map"
+                    className="phone-app-image"
+                  />
+                </div>
                       <div className="screenshot-info">
                         <h3>{screenshot.title}</h3>
                         <p>{screenshot.description}</p>
                       </div>
                     </div>
+
+                 
                   </div>
                 ))}
               </div>
